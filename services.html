@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - skylineindiams</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #002b5c 0%, #004080 100%);
+            color: white;
+            padding: 100px 20px 80px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.2em;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero h2 {
+            font-size: 1.6em;
+            color: #ff6b35;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .hero p {
+            font-size: 1.15em;
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        /* Services Grid */
+        .services-section {
+            padding: 80px 20px;
+            background: #f8f9fa;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 35px;
+            margin-top: 50px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 12px;
+            padding: 40px 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            border-top: 5px solid #ff6b35;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 5px;
+            background: #002b5c;
+            transition: left 0.4s ease;
+        }
+
+        .service-card:hover::before {
+            left: 0;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 35px rgba(255,107,53,0.2);
+        }
+
+        .service-card h3 {
+            color: #002b5c;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .service-card p {
+            color: #555;
+            font-size: 1.05em;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .service-card h4 {
+            color: #ff6b35;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .service-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .service-card ul li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            color: #444;
+            font-size: 1em;
+        }
+
+        .service-card ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #ff6b35;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        /* Why Choose Us Section */
+        .why-section {
+            background: #002b5c;
+            color: white;
+            padding: 80px 20px;
+        }
+
+        .why-section h2 {
+            font-size: 2.8em;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .why-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: #ff6b35;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .why-item {
+            background: rgba(255,255,255,0.1);
+            padding: 25px 20px;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .why-item:hover {
+            background: rgba(255,107,53,0.2);
+            border-color: #ff6b35;
+            transform: scale(1.05);
+        }
+
+        .why-item::before {
+            content: '✔';
+            display: block;
+            color: #ff6b35;
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .why-item p {
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8c5a 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .cta h2 {
+            font-size: 2.8em;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .cta p {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .cta .action-line {
+            font-size: 1.4em;
+            font-weight: 600;
+            margin-top: 30px;
+            margin-bottom: 35px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #ff6b35;
+            padding: 18px 50px;
+            font-size: 1.2em;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            margin-top: 20px;
+        }
+
+        .cta-button:hover {
+            background: #002b5c;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        /* Service Number Badge */
+        .service-number {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #ff6b35;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2em;
+            }
+
+            .hero h2 {
+                font-size: 1.3em;
+            }
+
+            .hero p {
+                font-size: 1em;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .service-card {
+                padding: 30px 20px;
+            }
+
+            .cta h2 {
+                font-size: 2em;
+            }
+
+            .why-section h2 {
+                font-size: 2.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Placeholder -->
+    <div id="header-placeholder"></div>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Our Services</h1>
+            <h2>End-to-End Talent Solutions for Every Business Need</h2>
+            <p>At skylineindiams, we deliver smart, scalable and efficient recruitment services designed to help organizations hire faster, smarter, and better. Whether you need temporary staff, permanent employees, leadership hiring or workforce optimization, we offer complete staffing solutions under one roof.</p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section">
+        <div class="container">
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card">
+                    <span class="service-number">1</span>
+                    <h3>Contract Staffing</h3>
+                    <p>We provide skilled professionals on short-term, project-based or contract assignments to meet your workforce demands quickly and efficiently. Our contract staffing solutions help you stay flexible, reduce operational cost, and scale your team when required.</p>
+                    <h4>Key Benefits:</h4>
+                    <ul>
+                        <li>Short-term and long-term staff deployment</li>
+                        <li>Quick sourcing & onboarding</li>
+                        <li>Payroll and compliance handled by us</li>
+                        <li>Industry-specific hiring</li>
+                        <li>Reduced hiring risk</li>
+                    </ul>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card">
+                    <span class="service-number">2</span>
+                    <h3>Permanent Hiring</h3>
+                    <p>We help businesses hire reliable, long-term employees aligned with your organization's culture and objectives. Through deep screening and skill matching, we ensure you onboard candidates who stay and grow with your company.</p>
+                    <h4>Key Benefits:</h4>
+                    <ul>
+                        <li>Talent screening & interviews</li>
+                        <li>Background verification support</li>
+                        <li>Culture fit hiring</li>
+                        <li>Faster closures</li>
+                        <li>Reduced attrition</li>
+                    </ul>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card">
+                    <span class="service-number">3</span>
+                    <h3>Payroll Management</h3>
+                    <p>Let us manage payroll so you can focus on growing your business. From salary processing to statutory compliance, we ensure payroll operations are smooth, secure and accurate.</p>
+                    <h4>Key Benefits:</h4>
+                    <ul>
+                        <li>Salary processing</li>
+                        <li>Statutory compliance</li>
+                        <li>Tax calculation & reporting</li>
+                        <li>Payslip generation</li>
+                        <li>Employee data management</li>
+                    </ul>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card">
+                    <span class="service-number">4</span>
+                    <h3>Executive Search</h3>
+                    <p>We specialize in identifying and recruiting senior-level talent through confidential and strategic headhunting processes. Our executive search services are designed to deliver leadership that drives growth.</p>
+                    <h4>Key Benefits:</h4>
+                    <ul>
+                        <li>Leadership hiring</li>
+                        <li>Industry-specific headhunters</li>
+                        <li>Confidential recruitment</li>
+                        <li>Strong professional networks</li>
+                        <li>C-level and management hiring</li>
+                    </ul>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card">
+                    <span class="service-number">5</span>
+                    <h3>Campus Recruitment</h3>
+                    <p>We connect organizations with top talent from educational institutions through structured drives, assessments, and interviews. Our campus hiring solutions ensure you get young professionals with the right attitude and skills.</p>
+                    <h4>Key Benefits:</h4>
+                    <ul>
+                        <li>College tie-ups</li>
+                        <li>Campus drives</li>
+                        <li>Mass hiring programs</li>
+                        <li>Fresh graduate recruitment</li>
+                        <li>Placement support</li>
+                    </ul>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="service-card">
+                    <span class="service-number">6</span>
+                    <h3>Recruitment Process Outsourcing (RPO)</h3>
+                    <p>We manage your complete recruitment lifecycle — from sourcing to onboarding. Our RPO solutions reduce cost, improve hiring speed, and enhance candidate quality.</p>
+                    <h4>Key Benefits:</h4>
+                    <ul>
+                        <li>End-to-end hiring management</li>
+                        <li>Dedicated recruiters</li>
+                        <li>Optimized recruitment process</li>
+                        <li>Cost control</li>
+                        <li>Improved hiring performance</li>
+                    </ul>
+                </div>
+
+                <!-- Service 7 -->
+                <div class="service-card">
+                    <span class="service-number">7</span>
+                    <h3>Training & Assessments</h3>
+                    <p>We prepare candidates and employees through targeted training programs and professional assessments to improve job performance and productivity.</p>
+                    <h4>Key Benefits:</h4>
+                    <ul>
+                        <li>Skill development programs</li>
+                        <li>Technical & soft-skill training</li>
+                        <li>Competency mapping</li>
+                        <li>Employee evaluations</li>
+                        <li>Career development support</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-section">
+        <div class="container">
+            <h2>Why skylineindiams?</h2>
+            <div class="why-grid">
+                <div class="why-item">
+                    <p>Industry-focused hiring approach</p>
+                </div>
+                <div class="why-item">
+                    <p>Quick turnaround time</p>
+                </div>
+                <div class="why-item">
+                    <p>Professional candidate screening</p>
+                </div>
+                <div class="why-item">
+                    <p>Strong employer network</p>
+                </div>
+                <div class="why-item">
+                    <p>Ethical recruitment practices</p>
+                </div>
+                <div class="why-item">
+                    <p>Customer-centric approach</p>
+                </div>
+                <div class="why-item">
+                    <p>Proven hiring success</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Partner With skylineindiams</h2>
+            <p>Whether you're a company looking for the right workforce or a candidate in search of the right opportunity, skylineindiams is here to help.</p>
+            <p class="action-line">📞 Contact us today to build your team or shape your future.</p>
+            <a href="#contact" class="cta-button">Get Started Now</a>
+        </div>
+    </section>
+    <!-- Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Load Header and Footer -->
+    <script>
+        // Load Header
+        fetch('header.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('header-placeholder').innerHTML = data;
+                
+                // Re-run header scripts
+                const headerScripts = document.getElementById('header-placeholder').querySelectorAll('script');
+                headerScripts.forEach(script => {
+                    const newScript = document.createElement('script');
+                    newScript.textContent = script.textContent;
+                    document.body.appendChild(newScript);
+                });
+            })
+            .catch(error => console.error('Error loading header:', error));
+
+        // Load Footer
+        fetch('footer.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('footer-placeholder').innerHTML = data;
+                
+                // Re-run footer scripts
+                const footerScripts = document.getElementById('footer-placeholder').querySelectorAll('script');
+                footerScripts.forEach(script => {
+                    const newScript = document.createElement('script');
+                    newScript.textContent = script.textContent;
+                    document.body.appendChild(newScript);
+                });
+            })
+            .catch(error => console.error('Error loading footer:', error));
+    </script>
+</body>
+</body>
+</html>

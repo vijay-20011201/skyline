@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manufacturing Talent Solutions - skylineindiams</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #002b5c 0%, #004080 100%);
+            color: white;
+            padding: 100px 20px 80px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.2em;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero h2 {
+            font-size: 1.6em;
+            color: #ff6b35;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .hero p {
+            font-size: 1.15em;
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 70px 20px;
+        }
+
+        .bg-white {
+            background: white;
+        }
+
+        .bg-light {
+            background: #f8f9fa;
+        }
+
+        section h2 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            color: #002b5c;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: #ff6b35;
+        }
+
+        section p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        /* Content Card */
+        .content-card {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-top: 30px;
+            border-left: 5px solid #ff6b35;
+        }
+
+        /* Roles Grid */
+.roles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.role-card {
+    background: white;
+    padding: 30px 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    border-top: 4px solid #ff6b35;
+    text-align: center;
+}
+
+/* REMOVE ORANGE DOT */
+.role-card::before {
+    display: none;
+}
+
+.role-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(255,107,53,0.25);
+}
+
+/* Heading style */
+.role-card h3 {
+    font-size: 1.2em;
+    font-weight: 700;
+    color: #002b5c;
+    margin-bottom: 10px;
+}
+
+/* Description style */
+.role-card span {
+    font-size: 0.95em;
+    color: #555;
+    line-height: 1.6;
+    display: block;
+}
+
+        /* Approach Section */
+        .approach-content {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            margin-top: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .approach-content p {
+            font-size: 1.15em;
+            line-height: 1.9;
+        }
+
+        /* WHY SECTION - PROFESSIONAL REDESIGN */
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 28px;
+    margin-top: 45px;
+}
+
+/* Card Styling */
+.why-item {
+    background: #ffffff;
+    padding: 26px 30px 26px 26px;
+    border-radius: 12px;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+    position: relative;
+    transition: all 0.3s ease-in-out;
+    overflow: hidden;
+}
+
+/* Hover effect */
+.why-item:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 14px 30px rgba(255,107,53,0.18);
+}
+
+/* Accent bar */
+.why-item::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 5px;
+    height: 100%;
+    background: linear-gradient(to bottom, #ff6b35, #ff9365);
+}
+
+/* Icon circle */
+.why-item::before {
+    content: "";
+    position: absolute;
+    background: rgba(255,107,53,0.12);
+    color: #ff6b35;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-size: 1.2em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* Title */
+.why-item h4 {
+    font-size: 1.15em;
+    font-weight: 700;
+    color: #002b5c;
+    margin-bottom: 8px;
+}
+
+/* Description text */
+.why-item span {
+    display: block;
+    font-size: 0.95em;
+    line-height: 1.6;
+    color: #555;
+}
+/* FIRST ROW */
+.why-item:nth-child(1) { grid-column: 1 / span 2; }
+.why-item:nth-child(2) { grid-column: 3 / span 2; }
+.why-item:nth-child(3) { grid-column: 5 / span 2; }
+
+/* SECOND ROW CENTERED */
+.why-item:nth-child(4) { grid-column: 2 / span 2; }
+.why-item:nth-child(5) { grid-column: 4 / span 2; }
+
+
+/* Responsive text center on small screens */
+@media (max-width: 600px) {
+    .why-item {
+        text-align: center;
+    }
+}
+
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8c5a 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .cta h2 {
+            font-size: 2.8em;
+            margin-bottom: 25px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .cta h2::after {
+            display: none;
+        }
+
+        .cta p {
+            font-size: 1.3em;
+            margin-bottom: 35px;
+            color: white;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #ff6b35;
+            padding: 18px 50px;
+            font-size: 1.2em;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            background: #002b5c;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2em;
+            }
+
+            .hero h2 {
+                font-size: 1.3em;
+            }
+
+            section h2 {
+                font-size: 2em;
+            }
+
+            .roles-grid,
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content-card,
+            .approach-content {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Placeholder -->
+    <div id="header-placeholder"></div>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Manufacturing Talent Solutions</h1>
+            <h2>Powering Production with Reliable Workforce</h2>
+            <p>We provide skilled manpower for industrial environments, helping manufacturers achieve efficiency, safety, and operational excellence.</p>
+        </div>
+    </section>
+
+    <!-- About Industry Support -->
+    <section class="bg-light">
+        <div class="container">
+            <h2>Our Role in Manufacturing Hiring</h2>
+            <div class="content-card">
+                <p>skylineindiams supports factories and manufacturing units with qualified professionals across production, maintenance, and supervision roles. We ensure workforce consistency across shifts and locations.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-white">
+    <div class="container">
+        <h2>Key Profiles We Provide</h2>
+
+        <div class="roles-grid">
+
+            <div class="role-card">
+                <h3>Machine Operators</h3>
+                <span>Skilled operators to handle machines, monitor performance, and ensure smooth daily production activities.</span>
+            </div>
+
+            <div class="role-card">
+                <h3>Maintenance Technicians</h3>
+                <span>Experts for equipment servicing, breakdown support, and preventive maintenance to reduce downtime.</span>
+            </div>
+
+            <div class="role-card">
+                <h3>Production Supervisors</h3>
+                <span>Professionals to manage teams, control workflow, and ensure production targets are achieved.</span>
+            </div>
+
+            <div class="role-card">
+                <h3>Safety Officers</h3>
+                <span>Ensure workplace safety, compliance standards, and accident prevention across operations.</span>
+            </div>
+
+            <div class="role-card">
+                <h3>Quality Inspectors</h3>
+                <span>Accuracy-focused inspectors to monitor quality, detect defects, and maintain product standards.</span>
+            </div>
+
+            <div class="role-card">
+                <h3>Factory Managers</h3>
+                <span>Leadership professionals to manage operations, workforce, and overall factory performance.</span>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+    <!-- Our Approach -->
+    <section class="bg-light">
+        <div class="container">
+            <h2>How We Hire Right</h2>
+            <div class="approach-content">
+                <p>We follow candidate skill mapping, onsite requirement study, compliance verification, and field assessments before placing candidates.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-white">
+    <div class="container">
+        <h2>Why Manufacturers Choose Us</h2>
+
+        <div class="why-grid">
+
+            <div class="why-item">
+                <h4>Quick Manpower Supply</h4>
+                <span>We ensure fast deployment of skilled workforce to keep your operations running without delays.</span>
+            </div>
+
+            <div class="why-item">
+                <h4>Cost-Efficient Staffing</h4>
+                <span>Affordable hiring models that reduce recruitment costs without compromising on quality.</span>
+            </div>
+
+            <div class="why-item">
+                <h4>Industry-Ready Candidates</h4>
+                <span>Pre-screened professionals trained to meet manufacturing and operational standards.</span>
+            </div>
+
+            <div class="why-item">
+                <h4>Local & Remote Staffing</h4>
+                <span>We provide both on-site workforce and remote staffing based on your business needs.</span>
+            </div>
+
+            <div class="why-item">
+                <h4>Compliance Managed</h4>
+                <span>End-to-end statutory compliance, documentation, and payroll handling ensured.</span>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Build Your Factory Team Today</h2>
+            <p>Hire skilled manufacturing staff with confidence.</p>
+            <a href="#contact" class="cta-button">Contact Us Now</a>
+        </div>
+    </section>
+    <!-- Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Load Header and Footer -->
+    <script>
+        // Load Header
+        fetch('header.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('header-placeholder').innerHTML = data;
+                
+                // Re-run header scripts
+                const headerScripts = document.getElementById('header-placeholder').querySelectorAll('script');
+                headerScripts.forEach(script => {
+                    const newScript = document.createElement('script');
+                    newScript.textContent = script.textContent;
+                    document.body.appendChild(newScript);
+                });
+            })
+            .catch(error => console.error('Error loading header:', error));
+
+        // Load Footer
+        fetch('footer.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('footer-placeholder').innerHTML = data;
+                
+                // Re-run footer scripts
+                const footerScripts = document.getElementById('footer-placeholder').querySelectorAll('script');
+                footerScripts.forEach(script => {
+                    const newScript = document.createElement('script');
+                    newScript.textContent = script.textContent;
+                    document.body.appendChild(newScript);
+                });
+            })
+            .catch(error => console.error('Error loading footer:', error));
+    </script>
+</body>
+</body>
+</html>

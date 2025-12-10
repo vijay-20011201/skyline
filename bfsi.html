@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BFSI Recruitment Services - skylineindiams</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section with Trust Elements */
+        .hero {
+            background: linear-gradient(135deg, #002b5c 0%, #004080 100%);
+            color: white;
+            padding: 100px 20px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -5%;
+            width: 550px;
+            height: 550px;
+            background: radial-gradient(circle, rgba(255,107,53,0.12) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: trustPulse 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -35%;
+            left: -8%;
+            width: 480px;
+            height: 480px;
+            background: radial-gradient(circle, rgba(255,107,53,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: trustPulse 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes trustPulse {
+            0%, 100% { 
+                transform: scale(1) translateY(0);
+                opacity: 0.4;
+            }
+            50% { 
+                transform: scale(1.15) translateY(-20px);
+                opacity: 0.7;
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 25px;
+            font-weight: 700;
+            animation: fadeInScale 1s ease-out;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .hero h2 {
+            font-size: 1.8em;
+            color: #ff6b35;
+            margin-bottom: 30px;
+            font-weight: 500;
+            animation: fadeInScale 1.3s ease-out;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.2);
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Section Styles with Professional Layout */
+        section {
+            padding: 85px 20px;
+            position: relative;
+        }
+
+        .bg-white {
+            background: white;
+        }
+
+        .bg-light {
+            background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 50%, #f8f9fa 100%);
+        }
+
+        section h2 {
+            font-size: 2.8em;
+            margin-bottom: 45px;
+            color: #002b5c;
+            position: relative;
+            padding-bottom: 25px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b35 0%, #ff8c5a 100%);
+            border-radius: 3px;
+            box-shadow: 0 2px 10px rgba(255,107,53,0.4);
+        }
+
+        section p {
+            font-size: 1.15em;
+            line-height: 2;
+            color: #555;
+        }
+
+        /* Enhanced Content Card with Security Feel */
+        .content-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f5f7fa 100%);
+            padding: 50px 45px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+            margin-top: 40px;
+            position: relative;
+            border: 2px solid #e8ecf1;
+            transition: all 0.5s ease;
+        }
+
+        .content-card::before {
+            content: '🔒';
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 3em;
+            opacity: 0.08;
+            transition: all 0.5s ease;
+        }
+
+        .content-card:hover::before {
+            opacity: 0.15;
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .content-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 15px;
+            padding: 2px;
+            background: linear-gradient(135deg, #ff6b35, #002b5c);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .content-card:hover::after {
+            opacity: 1;
+        }
+
+        .content-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(255,107,53,0.18);
+            border-color: #ff6b35;
+        }
+
+        .content-card p {
+            font-size: 1.2em;
+            line-height: 2.1;
+            color: #444;
+            font-weight: 400;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Professional Roles Grid */
+        .roles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+            margin-top: 55px;
+        }
+
+        .role-card {
+            background: white;
+            padding: 45px 35px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border-top: 6px solid #ff6b35;
+            border-bottom: 2px solid #e8ecf1;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .role-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0,43,92,0.05), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .role-card:hover::before {
+            left: 100%;
+        }
+
+        .role-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(0,43,92,0.25);
+            border-top-color: #002b5c;
+        }
+
+        .role-card::after {
+            content: '●';
+            display: block;
+            color: #ff6b35;
+            font-size: 3.5em;
+            margin-bottom: 25px;
+            transition: all 0.5s ease;
+            position: relative;
+            z-index: 2;
+            text-shadow: 2px 2px 8px rgba(255,107,53,0.3);
+        }
+
+        .role-card:hover::after {
+            color: #002b5c;
+            transform: scale(1.3) rotateY(360deg);
+            text-shadow: 2px 2px 8px rgba(0,43,92,0.3);
+        }
+
+        .role-card p {
+            font-size: 1.25em;
+            font-weight: 700;
+            color: #002b5c;
+            margin: 0;
+            position: relative;
+            z-index: 2;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Secure Verification Section */
+        .approach-content {
+            background: linear-gradient(135deg, #ffffff 0%, #e8f0f8 100%);
+            padding: 55px 50px;
+            border-radius: 18px;
+            margin-top: 40px;
+            box-shadow: 0 10px 35px rgba(0,43,92,0.15);
+            border: 3px solid #d4e2f0;
+            border-left: 8px solid #ff6b35;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .approach-content::before {
+            content: '✓';
+            position: absolute;
+            right: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 10em;
+            color: rgba(255,107,53,0.06);
+            font-weight: bold;
+            animation: verifyPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes verifyPulse {
+            0%, 100% { opacity: 0.06; transform: translateY(-50%) scale(1); }
+            50% { opacity: 0.12; transform: translateY(-50%) scale(1.1); }
+        }
+
+        .approach-content:hover {
+            border-left-color: #002b5c;
+            border-color: #ff6b35;
+            transform: translateX(10px);
+            box-shadow: 0 15px 45px rgba(255,107,53,0.2);
+        }
+
+        .approach-content p {
+            font-size: 1.25em;
+            line-height: 2.2;
+            color: #333;
+            position: relative;
+            z-index: 2;
+            font-weight: 400;
+        }
+
+        /* Enhanced Benefits Grid */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+            margin-top: 55px;
+        }
+
+        .why-item {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            padding: 40px 35px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.5s ease;
+            display: flex;
+            align-items: center;
+            border-left: 6px solid #ff6b35;
+            border-right: 2px solid #e8ecf1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .why-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(270deg, rgba(255,107,53,0.1), transparent);
+            transition: right 0.6s ease;
+        }
+
+        .why-item:hover::after {
+            right: 0;
+        }
+
+        .why-item:hover {
+            transform: translateX(20px) scale(1.05);
+            box-shadow: 0 15px 45px rgba(255,107,53,0.3);
+            border-left-color: #002b5c;
+            border-right-color: #ff6b35;
+        }
+
+        .why-item::before {
+            content: '✓';
+            color: #ff6b35;
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-right: 30px;
+            min-width: 45px;
+            transition: all 0.4s ease;
+            text-shadow: 2px 2px 6px rgba(255,107,53,0.2);
+            z-index: 2;
+            position: relative;
+        }
+
+        .why-item:hover::before {
+            color: #002b5c;
+            transform: scale(1.4) rotate(360deg);
+            text-shadow: 2px 2px 6px rgba(0,43,92,0.2);
+        }
+
+        .why-item p {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: #002b5c;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            z-index: 2;
+            position: relative;
+        }
+
+        /* Premium CTA with Trust Theme */
+        .cta {
+            background: linear-gradient(135deg, #002b5c 0%, #004080 50%, #002b5c 100%);
+            background-size: 200% 200%;
+            animation: secureGradient 10s ease infinite;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes secureGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(45deg, transparent 48%, rgba(255,107,53,0.05) 50%, transparent 52%),
+                linear-gradient(-45deg, transparent 48%, rgba(255,107,53,0.05) 50%, transparent 52%);
+            background-size: 40px 40px;
+            animation: securePattern 20s linear infinite;
+        }
+
+        @keyframes securePattern {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(40px, 40px); }
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta h2 {
+            font-size: 3.2em;
+            margin-bottom: 30px;
+            font-weight: 700;
+            color: white;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.3);
+            animation: trustGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes trustGlow {
+            from { text-shadow: 3px 3px 10px rgba(0,0,0,0.3); }
+            to { text-shadow: 3px 3px 25px rgba(255,107,53,0.5); }
+        }
+
+        .cta h2::after {
+            display: none;
+        }
+
+        .cta p {
+            font-size: 1.5em;
+            margin-bottom: 45px;
+            color: white;
+            opacity: 0.95;
+            font-weight: 500;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8c5a 100%);
+            color: white;
+            padding: 22px 60px;
+            font-size: 1.3em;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 10px 30px rgba(255,107,53,0.4);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 3px solid white;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: white;
+            transition: width 0.7s ease, height 0.7s ease;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+        }
+
+        .cta-button:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .cta-button span {
+            position: relative;
+            z-index: 1;
+            transition: color 0.3s ease 0.2s;
+        }
+
+        .cta-button:hover span {
+            color: #002b5c;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-8px) scale(1.08);
+            box-shadow: 0 15px 50px rgba(255,107,53,0.6);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5em;
+            }
+
+            .hero h2 {
+                font-size: 1.4em;
+            }
+
+            section {
+                padding: 65px 20px;
+            }
+
+            section h2 {
+                font-size: 2.2em;
+            }
+
+            .roles-grid,
+            .why-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .content-card,
+            .approach-content {
+                padding: 35px 28px;
+            }
+
+            .cta h2 {
+                font-size: 2.4em;
+            }
+
+            .cta-button {
+                padding: 18px 45px;
+                font-size: 1.15em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Placeholder -->
+    <div id="header-placeholder"></div>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>BFSI Recruitment Services</h1>
+            <h2>Finance skylineindiams You Can Trust</h2>
+        </div>
+    </section>
+
+    <!-- Industry Knowledge -->
+    <section class="bg-light">
+        <div class="container">
+            <h2>Understanding Financial Hiring</h2>
+            <div class="content-card">
+                <p>The Banking, Financial Services, and Insurance sector demands professionals who combine technical expertise with unwavering integrity and regulatory compliance knowledge. We recognize that financial institutions require more than just qualified candidates—they need trustworthy individuals who understand the critical nature of financial operations, customer relationships, and risk management. Our specialized BFSI recruitment approach integrates comprehensive background verification, financial acumen assessment, and regulatory awareness screening. With years of experience serving banks, NBFCs, insurance companies, and fintech firms, we understand the unique compliance requirements, security protocols, and skill sets necessary for success in this highly regulated industry. Every candidate we present has been thoroughly vetted to meet the stringent standards that define excellence in financial services.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Job Roles -->
+    <section class="bg-white">
+        <div class="container">
+            <h2>We Supply</h2>
+            <div class="roles-grid">
+                <div class="role-card">
+                    <p>Bank Officers</p>
+                </div>
+                <div class="role-card">
+                    <p>Loan Executives</p>
+                </div>
+                <div class="role-card">
+                    <p>Relationship Managers</p>
+                </div>
+                <div class="role-card">
+                    <p>Financial Advisors</p>
+                </div>
+                <div class="role-card">
+                    <p>Insurance Agents</p>
+                </div>
+                <div class="role-card">
+                    <p>Credit Analysts</p>
+                </div>
+                <div class="role-card">
+                    <p>Compliance Officers</p>
+                </div>
+                <div class="role-card">
+                    <p>Branch Managers</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Verification Process -->
+    <section class="bg-light">
+        <div class="container">
+            <h2>Secure Hiring</h2>
+            <div class="approach-content">
+                <p>Security and trust form the foundation of every placement we make in the BFSI sector. Our multi-layered verification process goes beyond standard background checks to include criminal record verification, credit history analysis, employment history validation, educational credential verification, and reference checks from previous financial institutions. We understand that a single hire can impact customer trust, regulatory compliance, and institutional reputation. That's why we implement rigorous screening protocols aligned with RBI guidelines, IRDAI regulations, and industry best practices. Our verification infrastructure includes partnerships with certified background verification agencies, access to official databases, and a dedicated compliance team that ensures every candidate meets the security standards required by financial institutions. We provide complete documentation and verification reports, giving you confidence that every hire strengthens your organization's integrity.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Client Advantage -->
+    <section class="bg-white">
+        <div class="container">
+            <h2>Why Banks Hire Through Us</h2>
+            <div class="why-grid">
+                <div class="why-item">
+                    <p>Comprehensive Background Verification</p>
+                </div>
+                <div class="why-item">
+                    <p>Regulatory Compliance Expertise</p>
+                </div>
+                <div class="why-item">
+                    <p>Fast & Secure Placement</p>
+                </div>
+                <div class="why-item">
+                    <p>Pre-Screened skylineindiams Pool</p>
+                </div>
+                <div class="why-item">
+                    <p>Industry-Specific Assessment</p>
+                </div>
+                <div class="why-item">
+                    <p>Integrity-First Hiring</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container cta-content">
+            <h2>Secure skylineindiams, Secure Business</h2>
+            <p>Build trusted financial teams with verified, compliance-ready professionals.</p>
+            <a href="#contact" class="cta-button"><span>Partner With Us</span></a>
+        </div>
+    </section>
+    <!-- Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Load Header and Footer -->
+    <script>
+        // Load Header
+        fetch('header.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('header-placeholder').innerHTML = data;
+                
+                // Re-run header scripts
+                const headerScripts = document.getElementById('header-placeholder').querySelectorAll('script');
+                headerScripts.forEach(script => {
+                    const newScript = document.createElement('script');
+                    newScript.textContent = script.textContent;
+                    document.body.appendChild(newScript);
+                });
+            })
+            .catch(error => console.error('Error loading header:', error));
+
+        // Load Footer
+        fetch('footer.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('footer-placeholder').innerHTML = data;
+                
+                // Re-run footer scripts
+                const footerScripts = document.getElementById('footer-placeholder').querySelectorAll('script');
+                footerScripts.forEach(script => {
+                    const newScript = document.createElement('script');
+                    newScript.textContent = script.textContent;
+                    document.body.appendChild(newScript);
+                });
+            })
+            .catch(error => console.error('Error loading footer:', error));
+    </script>
+</body>
+</html>

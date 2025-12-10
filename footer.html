@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Footer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Footer Styles */
+        footer {
+            background: #0a0e27;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated Wave Background */
+        .footer-waves {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120px;
+            overflow: hidden;
+            line-height: 0;
+        }
+
+        .footer-waves svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 120px;
+        }
+
+        .footer-waves .wave1 {
+            fill: #002b5c;
+            animation: wave 10s linear infinite;
+        }
+
+        .footer-waves .wave2 {
+            fill: rgba(0, 43, 92, 0.7);
+            animation: wave 15s linear infinite;
+        }
+
+        @keyframes wave {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Footer Container */
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 120px 20px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Top Section with Cards */
+        .footer-top {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        /* Footer Card Style */
+        .footer-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 35px 30px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 107, 53, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .footer-card:hover::before {
+            left: 100%;
+        }
+
+        .footer-card:hover {
+            transform: translateY(-10px);
+            border-color: #ff6b35;
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.2);
+        }
+
+        /* Card Header */
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ff6b35, #ff8557);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #ffffff, #ff6b35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Company Card Special Style */
+        .footer-company-card {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(0, 43, 92, 0.2));
+        }
+
+        .company-logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .company-logo-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #ff6b35, #ff8557);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+        }
+
+        .company-logo-text {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ffffff, #ff6b35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .company-description {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.8;
+            font-size: 1.05rem;
+            margin-bottom: 25px;
+        }
+
+        /* Social Icons */
+        .social-container {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 50px;
+            padding: 30px 0;
+        }
+
+        .social-btn {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 107, 53, 0.3);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.8rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-btn::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: #ff6b35;
+            transition: width 0.4s, height 0.4s;
+            z-index: 0;
+        }
+
+        .social-btn:hover::before {
+            width: 120%;
+            height: 120%;
+        }
+
+        .social-btn:hover {
+            border-color: #ff6b35;
+            transform: rotate(360deg) scale(1.15);
+        }
+
+        .social-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Links with Modern Style */
+        .footer-links-list {
+            list-style: none;
+        }
+
+        .footer-links-list li {
+            margin-bottom: 15px;
+        }
+
+        .footer-link {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            position: relative;
+            padding-left: 0;
+        }
+
+        .footer-link::before {
+            content: '';
+            width: 0;
+            height: 2px;
+            background: #ff6b35;
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            transition: width 0.3s;
+        }
+
+        .footer-link:hover::before {
+            width: 100%;
+        }
+
+        .footer-link:hover {
+            color: #ff6b35;
+            padding-left: 10px;
+        }
+
+        .link-icon {
+            font-size: 0.8rem;
+            color: #ff6b35;
+        }
+
+        /* Contact Items - Creative Style */
+        .contact-list {
+            list-style: none;
+        }
+
+        .contact-list-item {
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 3px solid #ff6b35;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .contact-list-item:hover {
+            background: rgba(255, 107, 53, 0.1);
+            transform: translateX(5px);
+        }
+
+        .contact-label {
+            color: #ff6b35;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .contact-value {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.95rem;
+        }
+
+        .contact-value a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-value a:hover {
+            color: #ff6b35;
+        }
+
+        /* Newsletter - Modern Style */
+        .newsletter-box {
+            background: rgba(255, 107, 53, 0.1);
+            border: 2px solid rgba(255, 107, 53, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 25px;
+        }
+
+        .newsletter-title {
+            font-size: 1.1rem;
+            color: #ff6b35;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 12px 18px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            border-color: #ff6b35;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .newsletter-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .newsletter-btn {
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #ff6b35, #ff8557);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .newsletter-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        /* Footer Bottom - Creative Divider */
+        .footer-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #ff6b35, transparent);
+            margin: 40px 0;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .copyright-text {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .footer-bottom-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .footer-bottom-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #ff6b35;
+            bottom: -3px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: width 0.3s;
+        }
+
+        .footer-bottom-links a:hover {
+            color: #ff6b35;
+        }
+
+        .footer-bottom-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Scroll to Top - Creative Circle */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, #ff6b35, #ff8557);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 25px rgba(255, 107, 53, 0.5);
+            transition: all 0.3s;
+            z-index: 999;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 5px 25px rgba(255, 107, 53, 0.5); }
+            50% { box-shadow: 0 5px 35px rgba(255, 107, 53, 0.8); }
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px) scale(1.1);
+            animation: none;
+        }
+
+        .scroll-top.visible {
+            display: flex;
+        }
+
+        /* Floating Particles Animation */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 107, 53, 0.3);
+            border-radius: 50%;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive Design */
+
+        /* Tablet */
+        @media (max-width: 1024px) {
+            .footer-company-card {
+                grid-column: auto;
+            }
+
+            .footer-top {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .footer-container {
+                padding: 100px 15px 0;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr;
+                gap: 25px;
+                margin-bottom: 40px;
+            }
+
+            .footer-card {
+                padding: 25px 20px;
+            }
+
+            .company-logo-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 2rem;
+            }
+
+            .company-logo-text {
+                font-size: 1.8rem;
+            }
+
+            .social-grid {
+                grid-template-columns: repeat(5, 1fr);
+                gap: 10px;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+
+            .footer-bottom-links {
+                justify-content: center;
+            }
+
+            .scroll-top {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        /* Small Mobile */
+        @media (max-width: 480px) {
+            .card-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 1.3rem;
+            }
+
+            .card-title {
+                font-size: 1.1rem;
+            }
+
+            .social-btn {
+                font-size: 1.2rem;
+            }
+
+            .footer-bottom-links {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <footer>
+        <!-- Animated Wave Background -->
+        <div class="footer-waves">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="wave1"></path>
+            </svg>
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none" style="position: absolute; top: 20px;">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="wave2"></path>
+            </svg>
+        </div>
+
+        <!-- Floating Particles -->
+        <div class="particles">
+            <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+            <div class="particle" style="left: 20%; animation-delay: 2s;"></div>
+            <div class="particle" style="left: 30%; animation-delay: 4s;"></div>
+            <div class="particle" style="left: 40%; animation-delay: 1s;"></div>
+            <div class="particle" style="left: 50%; animation-delay: 3s;"></div>
+            <div class="particle" style="left: 60%; animation-delay: 5s;"></div>
+            <div class="particle" style="left: 70%; animation-delay: 2.5s;"></div>
+            <div class="particle" style="left: 80%; animation-delay: 4.5s;"></div>
+            <div class="particle" style="left: 90%; animation-delay: 1.5s;"></div>
+        </div>
+
+        <div class="footer-container">
+            <!-- Company Info Card -->
+            <div class="footer-top">
+                <div class="footer-card footer-company-card">
+                    <div class="company-logo-section">
+                        <div class="company-logo-icon">🎯</div>
+                        <div class="company-logo-text">skylineindiams</div>
+                    </div>
+                    <p class="company-description">
+                        Your trusted partner in End-to-End Recruitment, Contract Staffing & Workforce Management. We deliver scalable staffing solutions across multiple industries with expertise and a strong sourcing network.
+                    </p>
+                    
+                </div>
+
+                <!-- Quick Links Card -->
+                <div class="footer-card">
+                    <div class="card-header">
+                        <div class="card-icon">🔗</div>
+                        <h3 class="card-title">Quick Links</h3>
+                    </div>
+                    <ul class="footer-links-list">
+                        <li><a href="index.html" class="footer-link"><span class="link-icon">▸</span> Home</a></li>
+                        <li><a href="about.html" class="footer-link"><span class="link-icon">▸</span> About Us</a></li>
+                        <li><a href="services.html" class="footer-link"><span class="link-icon">▸</span> Services</a></li>
+                        <li><a href="industries.html" class="footer-link"><span class="link-icon">▸</span> Industries</a></li>
+                        <li><a href="recruitment-process.html" class="footer-link"><span class="link-icon">▸</span> Recruitment Process</a></li>
+                        <li><a href="contact.html" class="footer-link"><span class="link-icon">▸</span> Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services Card -->
+                <div class="footer-card">
+                    <div class="card-header">
+                        <div class="card-icon">💼</div>
+                        <h3 class="card-title">Our Services</h3>
+                    </div>
+                    <ul class="footer-links-list">
+                        <li><a href="services.html#contract-staffing" class="footer-link"><span class="link-icon">▸</span> Contract Staffing</a></li>
+                        <li><a href="services.html#permanent-hiring" class="footer-link"><span class="link-icon">▸</span> Permanent Hiring</a></li>
+                        <li><a href="services.html#payroll-management" class="footer-link"><span class="link-icon">▸</span> Payroll Management</a></li>
+                        <li><a href="services.html#executive-search" class="footer-link"><span class="link-icon">▸</span> Executive Search</a></li>
+                        <li><a href="services.html#campus-recruitment" class="footer-link"><span class="link-icon">▸</span> Campus Recruitment</a></li>
+                    </ul>
+                </div>
+
+                <!-- Industries Card -->
+                <div class="footer-card">
+                    <div class="card-header">
+                        <div class="card-icon">🏭</div>
+                        <h3 class="card-title">Industries</h3>
+                    </div>
+                    <ul class="footer-links-list">
+                        <li><a href="industries.html#manufacturing" class="footer-link"><span class="link-icon">▸</span> Manufacturing</a></li>
+                        <li><a href="industries.html#engineering" class="footer-link"><span class="link-icon">▸</span> Engineering</a></li>
+                        <li><a href="industries.html#it-ites-bpo" class="footer-link"><span class="link-icon">▸</span> IT / ITES / BPO</a></li>
+                        <li><a href="industries.html#bfsi" class="footer-link"><span class="link-icon">▸</span> BFSI</a></li>
+                        <li><a href="industries.html#hospitality" class="footer-link"><span class="link-icon">▸</span> Hospitality</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Card -->
+                <div class="footer-card">
+                    <div class="card-header">
+                        <div class="card-icon">📞</div>
+                        <h3 class="card-title">Get In Touch</h3>
+                    </div>
+                    <ul class="contact-list">
+                        <li class="contact-list-item">
+                            <span class="contact-label">📍 Address</span>
+                            <div class="contact-value">123 Business Park, Bengaluru, Karnataka 560001, India</div>
+                        </li>
+                        <li class="contact-list-item">
+                            <span class="contact-label">📞 Phone</span>
+                            <div class="contact-value"><a href="tel:+911234567890">+91 123 456 7890</a></div>
+                        </li>
+                        <li class="contact-list-item">
+                            <span class="contact-label">✉️ Email</span>
+                            <div class="contact-value"><a href="mailto:info@skylineindiams.com">info@skylineindiams.com</a></div>
+                        </li>
+                    </ul>
+
+                    <!--<div class="newsletter-box">
+                        <div class="newsletter-title">📧 Subscribe Newsletter</div>
+                        <form class="newsletter-form" id="newsletterForm">
+                            <input type="email" class="newsletter-input" placeholder="Your email" required>
+                            <button type="submit" class="newsletter-btn">Subscribe</button>
+                        </form>
+                    </div>-->
+                </div>
+            </div>
+            <!-- Social Media Links -->
+            <div class="social-container">
+                <a href="#" class="social-btn" aria-label="LinkedIn">
+                    <span>💼</span>
+                </a>
+                <a href="#" class="social-btn" aria-label="Twitter">
+                    <span>🐦</span>
+                </a>
+                <a href="#" class="social-btn" aria-label="Facebook">
+                    <span>📘</span>
+                </a>
+                <a href="#" class="social-btn" aria-label="Instagram">
+                    <span>📸</span>
+                </a>
+                <a href="#" class="social-btn" aria-label="WhatsApp">
+                    <span>💬</span>
+                </a>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-divider"></div>
+            <div class="footer-bottom">
+                <div class="copyright-text">
+                    &copy; 2025 skylineindiams. All Rights Reserved.
+                </div>
+                <ul class="footer-bottom-links">
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="terms-conditions.html">Terms & Conditions</a></li>
+                    <li><a href="sitemap.html">Sitemap</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTopBtn" aria-label="Scroll to top">↑</button>
+
+    <script>
+        // Newsletter Form
+        document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input').value;
+            alert('Thank you for subscribing! We will send updates to: ' + email);
+            this.reset();
+        });
+
+        // Scroll to Top Button
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Current Year Update
+        const currentYear = new Date().getFullYear();
+        const copyrightText = document.querySelector('.copyright-text');
+        if (copyrightText) {
+            copyrightText.innerHTML = `&copy; ${currentYear} Niyan IT Solutions. All Rights Reserved.`;
+        }
+    </script>
+</body>
+</html>

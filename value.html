@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Value Proposition - skylineindiams</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #002b5c 0%, #004080 100%);
+            color: white;
+            padding: 100px 20px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -8%;
+            width: 550px;
+            height: 550px;
+            background: radial-gradient(circle, rgba(255,107,53,0.12) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -35%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,107,53,0.09) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                transform: scale(1);
+                opacity: 0.4;
+            }
+            50% { 
+                transform: scale(1.2);
+                opacity: 0.7;
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 30px;
+            font-weight: 700;
+            animation: fadeIn 1s ease-out;
+            text-shadow: 3px 3px 8px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.25em;
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.9;
+            opacity: 0.95;
+            animation: fadeIn 1.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 20px;
+            position: relative;
+        }
+
+        .bg-white {
+            background: white;
+        }
+
+        .bg-light {
+            background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 50%, #f8f9fa 100%);
+        }
+
+        section h2 {
+            font-size: 2.8em;
+            margin-bottom: 35px;
+            color: #002b5c;
+            position: relative;
+            padding-bottom: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b35 0%, #ff8c5a 100%);
+            border-radius: 3px;
+            box-shadow: 0 2px 10px rgba(255,107,53,0.4);
+        }
+
+        section p {
+            font-size: 1.15em;
+            line-height: 1.9;
+            color: #555;
+        }
+
+        /* Value Cards */
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .value-card {
+            background: white;
+            padding: 45px 40px;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.12);
+            border-left: 7px solid #ff6b35;
+            position: relative;
+            transition: all 0.5s ease;
+            overflow: hidden;
+        }
+
+        .value-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, rgba(255,107,53,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            transition: all 0.5s ease;
+        }
+
+        .value-card:hover::before {
+            width: 200px;
+            height: 200px;
+            opacity: 0.5;
+        }
+
+        .value-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(255,107,53,0.3);
+            border-left-color: #002b5c;
+        }
+
+        .value-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8c5a 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            color: white;
+            margin-bottom: 25px;
+            transition: all 0.5s ease;
+            box-shadow: 0 5px 20px rgba(255,107,53,0.3);
+        }
+
+        .value-card:hover .value-icon {
+            transform: scale(1.15) rotate(360deg);
+            background: linear-gradient(135deg, #002b5c 0%, #004080 100%);
+        }
+
+        .value-card h3 {
+            color: #002b5c;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            font-weight: 700;
+            position: relative;
+            z-index: 2;
+        }
+
+        .value-card p {
+            color: #555;
+            font-size: 1.1em;
+            line-height: 1.9;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Key Points */
+        .key-points {
+            display: grid;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .point-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 18px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #ff6b35;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .point-item::before {
+            content: '✓';
+            color: #ff6b35;
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-right: 12px;
+            min-width: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .point-item:hover {
+            background: #ff6b35;
+            color: white;
+            transform: translateX(10px);
+        }
+
+        .point-item:hover::before {
+            color: white;
+        }
+
+        .point-item span {
+            font-size: 1.05em;
+            font-weight: 500;
+            color: #002b5c;
+        }
+
+        .point-item:hover span {
+            color: white;
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            border-top: 5px solid #ff6b35;
+            transition: all 0.4s ease;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 45px rgba(255,107,53,0.25);
+            border-top-color: #002b5c;
+        }
+
+        .stat-number {
+            font-size: 3em;
+            font-weight: 700;
+            color: #ff6b35;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-box:hover .stat-number {
+            color: #002b5c;
+            transform: scale(1.1);
+        }
+
+        .stat-label {
+            font-size: 1.1em;
+            color: #002b5c;
+            font-weight: 600;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8c5a 100%);
+            color: white;
+            text-align: center;
+            padding: 90px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 2px, transparent 2px),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.1) 2px, transparent 2px);
+            background-size: 100px 100px, 120px 120px;
+            animation: float 30s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-50px, -50px); }
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta h2 {
+            font-size: 3em;
+            margin-bottom: 25px;
+            font-weight: 700;
+            color: white;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.3);
+        }
+
+        .cta h2::after {
+            display: none;
+        }
+
+        .cta p {
+            font-size: 1.4em;
+            margin-bottom: 40px;
+            color: white;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #ff6b35;
+            padding: 20px 55px;
+            font-size: 1.25em;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 3px solid white;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #002b5c, #004080);
+            transition: width 0.6s ease, height 0.6s ease;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+        }
+
+        .cta-button:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .cta-button span {
+            position: relative;
+            z-index: 1;
+            transition: color 0.3s ease 0.2s;
+        }
+
+        .cta-button:hover span {
+            color: white;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 45px rgba(0,0,0,0.4);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.4em;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+
+            section h2 {
+                font-size: 2.2em;
+            }
+
+            .value-grid,
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .value-card {
+                padding: 35px 30px;
+            }
+
+            .cta h2 {
+                font-size: 2.3em;
+            }
+
+            .cta-button {
+                padding: 18px 45px;
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Placeholder -->
+    <div id="header-placeholder"></div>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Our Value Proposition</h1>
+            <p>Delivering recruitment excellence through quality, speed, transparency, and partnership.</p>
+        </div>
+    </section>
+
+    <!-- Client-First Approach -->
+    <section class="bg-light">
+        <div class="container">
+            <h2>Customer Satisfaction</h2>
+            <div class="value-grid">
+                <div class="value-card">
+                    <div class="value-icon">👥</div>
+                    <h3>Dedicated Support</h3>
+                    <p>Personalized recruitment assistance tailored to your business needs.</p>
+                    <div class="key-points">
+                        <div class="point-item">
+                            <span>Assigned account managers</span>
+                        </div>
+                        <div class="point-item">
+                            <span>24/7 communication channels</span>
+                        </div>
+                        <div class="point-item">
+                            <span>Regular progress updates</span>
+                        </div>
+                        <div class="point-item">
+                            <span>Flexible engagement models</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🎯</div>
+                    <h3>Customized Solutions</h3>
+                    <p>Recruitment strategies designed around your unique requirements.</p>
+                    <div class="key-points">
+                        <div class="point-item">
+                            <span>Industry-specific approach</span>
+                        </div>
+                        <div class="point-item">
+                            <span>Culture fit focus</span>
+                        </div>
+                        <div class="point-item">
+                            <span>Scalable hiring models</span>
+                        </div>
+                        <div class="point-item">
+                            <span>Requirement understanding</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quality Hiring -->
+    <section class="bg-white">
+        <div class="container">
+            <h2>Right Candidate Guarantee</h2>
+            <div class="value-grid">
+                <div class="value-card">
+                    <div class="value-icon">✓</div>
+                    <h3>Rigorous Screening</h3>
+                    <p>Multi-level evaluation ensuring only qualified candidates reach you.</p>
+                    <div class="key-points">
+                        <div class="point-item">
+                            <span>Skill assessments</span>
+                        </div>
+                        <div class="point-item">
+                            <span>Background verification</span>
+                        </div>
+                        <div class="point-item">
+                            <span>Experience validation</span>
+                        </div>
+                        <div class="point-item">
+                            <span>Behavioral interviews</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🏆</div>
+                    <h3>Quality Assurance</h3>
+                    <p>Continuous quality checks throughout the recruitment lifecycle.</p>
+                    <div class="key-points">
+                        <div class="point-item">
+                            <span>Profile accuracy checks</span>
+                        </div>
+                        <div class="point-item">
+                            <span>Reference verification</span>
+                        </div>
+                        <div class="point-item">
+                            <span>Replacement guarantee</span>
+                        </div>
+                        <div class="point-item">
+                            <span>Post-placement support</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Speed & Accuracy -->
+    <section class="bg-light">
+        <div class="container">
+            <h2>Fast Turnaround</h2>
+            <div class="value-grid">
+                <div class="value-card">
+                    <div class="value-icon">⚡</div>
+                    <h3>Quick Deployment</h3>
+                    <p>Accelerated hiring process without compromising quality.</p>
+                    <div class="key-points">
+                        <div class="point-item">
+                            <span>Pre-screened talent pool</span>
+                        </div>
+                        <div class="point-item">
+                            <span>Rapid sourcing technology</span>
+                        </div>
+                        <div class="point-item">
+                            <span>Streamlined processes</span>
+                        </div>
+                        <div class="point-item">
+                            <span>Express hiring options</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">📊</div>
+                    <h3>Data-Driven Accuracy</h3>
+                    <p>Precision matching powered by analytics and insights.</p>
+                    <div class="key-points">
+                        <div class="point-item">
+                            <span>Advanced matching algorithms</span>
+                        </div>
+                        <div class="point-item">
+                            <span>Performance metrics tracking</span>
+                        </div>
+                        <div class="point-item">
+                            <span>Success rate monitoring</span>
+                        </div>
+                        <div class="point-item">
+                            <span>Continuous improvement</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ethical Practices -->
+    <section class="bg-white">
+        <div class="container">
+            <h2>Transparency</h2>
+            <div class="value-grid">
+                <div class="value-card">
+                    <div class="value-icon">🤝</div>
+                    <h3>Honest Communication</h3>
+                    <p>Clear, open dialogue at every stage of recruitment.</p>
+                    <div class="key-points">
+                        <div class="point-item">
+                            <span>No hidden costs</span>
+                        </div>
+                        <div class="point-item">
+                            <span>Clear pricing structure</span>
+                        </div>
+                        <div class="point-item">
+                            <span>Realistic timelines</span>
+                        </div>
+                        <div class="point-item">
+                            <span>Honest feedback</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">⚖️</div>
+                    <h3>Ethical Standards</h3>
+                    <p>Compliance with all legal and professional guidelines.</p>
+                    <div class="key-points">
+                        <div class="point-item">
+                            <span>Legal compliance</span>
+                        </div>
+                        <div class="point-item">
+                            <span>Fair hiring practices</span>
+                        </div>
+                        <div class="point-item">
+                            <span>Data protection</span>
+                        </div>
+                        <div class="point-item">
+                            <span>Confidentiality maintained</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Long-Term Partnership -->
+    <section class="bg-light">
+        <div class="container">
+            <h2>Growth Focus</h2>
+            <div class="value-grid">
+                <div class="value-card">
+                    <div class="value-icon">🌱</div>
+                    <h3>Strategic Partnership</h3>
+                    <p>Building long-term relationships beyond single placements.</p>
+                    <div class="key-points">
+                        <div class="point-item">
+                            <span>Workforce planning support</span>
+                        </div>
+                        <div class="point-item">
+                            <span>Market insights sharing</span>
+                        </div>
+                        <div class="point-item">
+                            <span>Ongoing consultation</span>
+                        </div>
+                        <div class="point-item">
+                            <span>Business growth alignment</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">📈</div>
+                    <h3>Continuous Improvement</h3>
+                    <p>Evolving our services to meet your changing needs.</p>
+                    <div class="key-points">
+                        <div class="point-item">
+                            <span>Regular feedback integration</span>
+                        </div>
+                        <div class="point-item">
+                            <span>Service enhancement</span>
+                        </div>
+                        <div class="point-item">
+                            <span>Technology adoption</span>
+                        </div>
+                        <div class="point-item">
+                            <span>Process optimization</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="bg-white">
+        <div class="container">
+            <h2>Our Track Record</h2>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">Client Satisfaction</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">5000+</div>
+                    <div class="stat-label">Successful Placements</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">72hrs</div>
+                    <div class="stat-label">Average TAT</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">85%</div>
+                    <div class="stat-label">Retention Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container cta-content">
+            <h2>Experience Recruitment Excellence</h2>
+            <p>Partner with skylineindiams for quality hiring that drives business success.</p>
+            <a href="#contact" class="cta-button"><span>Start Your Journey</span></a>
+        </div>
+    </section>
+    <!-- Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Load Header and Footer -->
+    <script>
+        // Load Header
+        fetch('header.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('header-placeholder').innerHTML = data;
+                
+                // Re-run header scripts
+                const headerScripts = document.getElementById('header-placeholder').querySelectorAll('script');
+                headerScripts.forEach(script => {
+                    const newScript = document.createElement('script');
+                    newScript.textContent = script.textContent;
+                    document.body.appendChild(newScript);
+                });
+            })
+            .catch(error => console.error('Error loading header:', error));
+
+        // Load Footer
+        fetch('footer.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('footer-placeholder').innerHTML = data;
+                
+                // Re-run footer scripts
+                const footerScripts = document.getElementById('footer-placeholder').querySelectorAll('script');
+                footerScripts.forEach(script => {
+                    const newScript = document.createElement('script');
+                    newScript.textContent = script.textContent;
+                    document.body.appendChild(newScript);
+                });
+            })
+            .catch(error => console.error('Error loading footer:', error));
+    </script>
+</body>
+</html>

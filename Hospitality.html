@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospitality Hiring Solutions - skylineindiams</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #002b5c 0%, #004080 100%);
+            color: white;
+            padding: 100px 20px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -8%;
+            width: 550px;
+            height: 550px;
+            background: radial-gradient(circle, rgba(255,107,53,0.12) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -35%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,107,53,0.09) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                transform: scale(1);
+                opacity: 0.4;
+            }
+            50% { 
+                transform: scale(1.2);
+                opacity: 0.7;
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 30px;
+            font-weight: 700;
+            animation: fadeIn 1s ease-out;
+            text-shadow: 3px 3px 8px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.9;
+            opacity: 0.95;
+            animation: fadeIn 1.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 20px;
+            position: relative;
+        }
+
+        .bg-white {
+            background: white;
+        }
+
+        .bg-light {
+            background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 50%, #f8f9fa 100%);
+        }
+
+        section h2 {
+            font-size: 2.8em;
+            margin-bottom: 35px;
+            color: #002b5c;
+            position: relative;
+            padding-bottom: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b35 0%, #ff8c5a 100%);
+            border-radius: 3px;
+            box-shadow: 0 2px 10px rgba(255,107,53,0.4);
+        }
+
+        section p {
+            font-size: 1.15em;
+            line-height: 1.9;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        /* Content Card */
+        .content-card {
+            background: white;
+            padding: 45px;
+            border-radius: 15px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.1);
+            margin-top: 35px;
+            border-left: 6px solid #ff6b35;
+            transition: all 0.4s ease;
+        }
+
+        .content-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 50px rgba(255,107,53,0.2);
+        }
+
+        /* Roles List */
+        .roles-list {
+            background: white;
+            padding: 45px;
+            border-radius: 15px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.1);
+            margin-top: 35px;
+        }
+
+        .roles-list p {
+            margin-bottom: 25px;
+        }
+
+        .roles-list ul {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .roles-list ul li {
+            padding: 20px 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #ff6b35;
+            transition: all 0.3s ease;
+            font-size: 1.05em;
+            font-weight: 500;
+            color: #002b5c;
+        }
+
+        .roles-list ul li:hover {
+            transform: translateX(10px);
+            background: #ff6b35;
+            color: white;
+            box-shadow: 0 5px 20px rgba(255,107,53,0.3);
+        }
+
+        .roles-list .note {
+            margin-top: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #002b5c 0%, #004080 100%);
+            color: white;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* Evaluation Grid */
+        .evaluation-content {
+            background: white;
+            padding: 45px;
+            border-radius: 15px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.1);
+            margin-top: 35px;
+        }
+
+        .evaluation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .eval-item {
+            padding: 25px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            border-radius: 10px;
+            border-top: 4px solid #ff6b35;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .eval-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(255,107,53,0.2);
+            border-top-color: #002b5c;
+        }
+
+        .eval-item::before {
+            content: '✓';
+            display: block;
+            color: #ff6b35;
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .eval-item:hover::before {
+            color: #002b5c;
+        }
+
+        .eval-item p {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #002b5c;
+            margin: 0;
+        }
+
+        /* Value Section */
+        .value-content {
+            background: white;
+            padding: 45px;
+            border-radius: 15px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.1);
+            margin-top: 35px;
+        }
+
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .value-item {
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            padding: 30px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            border-left: 5px solid #ff6b35;
+        }
+
+        .value-item:hover {
+            transform: translateX(15px);
+            box-shadow: 0 10px 30px rgba(255,107,53,0.25);
+            border-left-color: #002b5c;
+        }
+
+        .value-item::before {
+            content: '✦';
+            color: #ff6b35;
+            font-size: 2.2em;
+            font-weight: bold;
+            margin-right: 20px;
+            min-width: 40px;
+            transition: all 0.3s ease;
+        }
+
+        .value-item:hover::before {
+            color: #002b5c;
+            transform: rotate(180deg) scale(1.3);
+        }
+
+        .value-item p {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #002b5c;
+            margin: 0;
+        }
+
+        .value-note {
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8c5a 100%);
+            color: white;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, #002b5c 0%, #004080 100%);
+            color: white;
+            text-align: center;
+            padding: 90px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(255,107,53,0.1) 2px, transparent 2px),
+                radial-gradient(circle at 80% 80%, rgba(255,107,53,0.1) 2px, transparent 2px);
+            background-size: 100px 100px, 120px 120px;
+            animation: float 30s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-50px, -50px); }
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta h2 {
+            font-size: 3em;
+            margin-bottom: 25px;
+            font-weight: 700;
+            color: white;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.3);
+        }
+
+        .cta h2::after {
+            display: none;
+        }
+
+        .cta p {
+            font-size: 1.4em;
+            margin-bottom: 35px;
+            color: white;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8c5a 100%);
+            color: white;
+            padding: 20px 55px;
+            font-size: 1.25em;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(255,107,53,0.4);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 3px solid white;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: white;
+            transition: width 0.6s ease, height 0.6s ease;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+        }
+
+        .cta-button:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .cta-button span {
+            position: relative;
+            z-index: 1;
+            transition: color 0.3s ease 0.2s;
+        }
+
+        .cta-button:hover span {
+            color: #002b5c;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 45px rgba(255,107,53,0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.4em;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+
+            section h2 {
+                font-size: 2.2em;
+            }
+
+            .roles-list ul {
+                grid-template-columns: 1fr;
+            }
+
+            .evaluation-grid,
+            .value-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content-card,
+            .roles-list,
+            .evaluation-content,
+            .value-content {
+                padding: 30px 25px;
+            }
+
+            .cta h2 {
+                font-size: 2.3em;
+            }
+
+            .cta-button {
+                padding: 18px 45px;
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Placeholder -->
+    <div id="header-placeholder"></div>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Hospitality Hiring Solutions</h1>
+            <p>skylineindiams provides reliable, well-trained hospitality professionals who elevate guest experiences and strengthen service standards. From luxury hotels to restaurants and event management firms, we ensure you have the right people delivering excellence every day.</p>
+        </div>
+    </section>
+
+    <!-- Sector Understanding -->
+    <section class="bg-light">
+        <div class="container">
+            <h2>Service Excellence Recruitment</h2>
+            <div class="content-card">
+                <p>The hospitality industry runs on customer satisfaction, professionalism, and teamwork. At skylineindiams, we deeply understand that great service requires more than technical skills — it requires the right attitude. We recruit individuals who are service-oriented, emotionally intelligent, and guest-focused.</p>
+                <p>We work closely with hospitality businesses to understand brand values and deliver candidates who represent your organization with excellence.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Positions We Hire -->
+    <section class="bg-white">
+        <div class="container">
+            <h2>We Hire</h2>
+            <div class="roles-list">
+                <p>We recruit skilled professionals across all levels in the hospitality sector, including:</p>
+                <ul>
+                    <li>Front office executives and concierge staff</li>
+                    <li>Housekeeping supervisors and staff</li>
+                    <li>Chefs and kitchen staff</li>
+                    <li>Restaurant managers</li>
+                    <li>Waitstaff and service teams</li>
+                    <li>Event coordinators</li>
+                    <li>Guest relations executives</li>
+                </ul>
+                <p class="note">Our large candidate pool ensures fast hiring for both bulk and individual positions.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Fit -->
+    <section class="bg-light">
+        <div class="container">
+            <h2>Personality-Based Hiring</h2>
+            <div class="evaluation-content">
+                <p>Hospitality success depends on personality as much as skill. That's why we focus on behavioral evaluation, communication ability, appearance standards, and work ethics.</p>
+                <p><strong>We evaluate:</strong></p>
+                <div class="evaluation-grid">
+                    <div class="eval-item">
+                        <p>Communication Skills</p>
+                    </div>
+                    <div class="eval-item">
+                        <p>Customer-Handling Ability</p>
+                    </div>
+                    <div class="eval-item">
+                        <p>Professional Demeanor</p>
+                    </div>
+                    <div class="eval-item">
+                        <p>Stress Management</p>
+                    </div>
+                    <div class="eval-item">
+                        <p>Team Behavior</p>
+                    </div>
+                </div>
+                <p style="margin-top: 30px; text-align: center; font-weight: 600; color: #002b5c;">This ensures your guests always receive warm and professional service.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Value -->
+    <section class="bg-white">
+        <div class="container">
+            <h2>Why Hospitality Leaders Choose Us</h2>
+            <div class="value-content">
+                <p>Hospitality businesses trust skylineindiams because we deliver consistent quality and reliable manpower.</p>
+                <p><strong>Our strengths include:</strong></p>
+                <div class="value-grid">
+                    <div class="value-item">
+                        <p>Trained & verified candidates</p>
+                    </div>
+                    <div class="value-item">
+                        <p>Quick placement support</p>
+                    </div>
+                    <div class="value-item">
+                        <p>Culture-fit recruitment</p>
+                    </div>
+                    <div class="value-item">
+                        <p>Support for seasonal hiring</p>
+                    </div>
+                    <div class="value-item">
+                        <p>Flexible staffing solutions</p>
+                    </div>
+                    <div class="value-item">
+                        <p>Long-term retention strategies</p>
+                    </div>
+                </div>
+                <p class="value-note">We don't just fill vacancies — we build service teams.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container cta-content">
+            <h2>Deliver Great Guest Experiences</h2>
+            <p>Let skylineindiams help you build a team that delivers unforgettable service.</p>
+            <p style="font-size: 1.3em; margin-bottom: 40px;">📞 Get in touch today to hire the right hospitality professionals.</p>
+            <a href="#contact" class="cta-button"><span>Contact Us Now</span></a>
+        </div>
+    </section>
+    <!-- Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Load Header and Footer -->
+    <script>
+        // Load Header
+        fetch('header.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('header-placeholder').innerHTML = data;
+                
+                // Re-run header scripts
+                const headerScripts = document.getElementById('header-placeholder').querySelectorAll('script');
+                headerScripts.forEach(script => {
+                    const newScript = document.createElement('script');
+                    newScript.textContent = script.textContent;
+                    document.body.appendChild(newScript);
+                });
+            })
+            .catch(error => console.error('Error loading header:', error));
+
+        // Load Footer
+        fetch('footer.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('footer-placeholder').innerHTML = data;
+                
+                // Re-run footer scripts
+                const footerScripts = document.getElementById('footer-placeholder').querySelectorAll('script');
+                footerScripts.forEach(script => {
+                    const newScript = document.createElement('script');
+                    newScript.textContent = script.textContent;
+                    document.body.appendChild(newScript);
+                });
+            })
+            .catch(error => console.error('Error loading footer:', error));
+    </script>
+</body>
+</html>

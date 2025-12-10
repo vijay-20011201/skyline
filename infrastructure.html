@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infrastructure & Construction Hiring - skylineindiams</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #002b5c 0%, #004080 100%);
+            color: white;
+            padding: 100px 20px 80px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.2em;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero h2 {
+            font-size: 1.6em;
+            color: #ff6b35;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .hero p {
+            font-size: 1.15em;
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 70px 20px;
+        }
+
+        .bg-white {
+            background: white;
+        }
+
+        .bg-light {
+            background: #f8f9fa;
+        }
+
+        section h2 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            color: #002b5c;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: #ff6b35;
+        }
+
+        section p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        /* Content Card */
+        .content-card {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-top: 30px;
+            border-left: 5px solid #ff6b35;
+        }
+
+        /* Roles Grid - Custom Layout */
+.roles-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 25px;
+    margin-top: 40px;
+}
+
+/* Card Style */
+.role-card {
+    background: white;
+    padding: 28px 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    border-top: 4px solid #ff6b35;
+    text-align: left;
+}
+
+/* Hover */
+.role-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(255,107,53,0.25);
+}
+
+/* Remove dot */
+.role-card::before {
+    display: none;
+}
+
+/* Heading */
+.role-card h3 {
+    font-size: 1.2em;
+    font-weight: 700;
+    color: #002b5c;
+    margin-bottom: 8px;
+}
+
+/* Description */
+.role-card span {
+    display: block;
+    font-size: 0.95em;
+    line-height: 1.6;
+    color: #555;
+}
+
+/* FIRST ROW */
+.role-card:nth-child(1) { grid-column: 1 / span 2; }
+.role-card:nth-child(2) { grid-column: 3 / span 2; }
+.role-card:nth-child(3) { grid-column: 5 / span 2; }
+
+/* SECOND ROW CENTERED */
+.role-card:nth-child(4) { grid-column: 2 / span 2; }
+.role-card:nth-child(5) { grid-column: 4 / span 2; }
+
+/* Responsive Safety */
+@media (max-width: 900px) {
+    .roles-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .role-card {
+        grid-column: auto !important;
+    }
+}
+
+@media (max-width: 500px) {
+    .roles-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+        /* Approach Section */
+        .approach-content {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            margin-top: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .approach-content p {
+            font-size: 1.15em;
+            line-height: 1.9;
+        }
+
+        /* Why Section */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .why-item {
+            background: white;
+            padding: 30px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            border-left: 4px solid #ff6b35;
+        }
+
+        .why-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 6px 20px rgba(255,107,53,0.2);
+        }
+
+        .why-item::before {
+            content: '✓';
+            color: #ff6b35;
+            font-size: 2em;
+            font-weight: bold;
+            margin-right: 20px;
+            min-width: 35px;
+        }
+
+        .why-item p {
+            font-size: 1.1em;
+            font-weight: 500;
+            color: #002b5c;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8c5a 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .cta h2 {
+            font-size: 2.8em;
+            margin-bottom: 25px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .cta h2::after {
+            display: none;
+        }
+
+        .cta p {
+            font-size: 1.3em;
+            margin-bottom: 35px;
+            color: white;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #ff6b35;
+            padding: 18px 50px;
+            font-size: 1.2em;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            background: #002b5c;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2em;
+            }
+
+            .hero h2 {
+                font-size: 1.3em;
+            }
+
+            section h2 {
+                font-size: 2em;
+            }
+
+            .roles-grid,
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content-card,
+            .approach-content {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Placeholder -->
+    <div id="header-placeholder"></div>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Infrastructure & Construction Hiring</h1>
+            <h2>Supporting Nation-Building Projects</h2>
+        </div>
+    </section>
+
+    <!-- Industry Support -->
+    <section class="bg-light">
+        <div class="container">
+            <h2>Workforce for Large-Scale Projects</h2>
+            <div class="content-card">
+                <p>We deliver skilled manpower solutions that keep infrastructure and construction projects on schedule and within budget, supporting nation-building initiatives across the country.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-white">
+    <div class="container">
+        <h2>Roles We Fill</h2>
+
+        <div class="roles-grid">
+
+            <div class="role-card">
+                <h3>Civil Engineers</h3>
+                <span>Qualified engineers for project planning, execution, and structural supervision.</span>
+            </div>
+
+            <div class="role-card">
+                <h3>Site Supervisors</h3>
+                <span>Experienced supervisors to handle manpower, site coordination, and daily progress.</span>
+            </div>
+
+            <div class="role-card">
+                <h3>Safety Officers</h3>
+                <span>Professionals to ensure worker safety, compliance, and risk management.</span>
+            </div>
+
+            <div class="role-card">
+                <h3>Surveyors</h3>
+                <span>Experts in land survey, measurements, and mapping for accurate execution.</span>
+            </div>
+
+            <div class="role-card">
+                <h3>Skilled Labor</h3>
+                <span>Trained workforce for construction, operations, maintenance, and installation work.</span>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+    <!-- Deployment Process -->
+    <section class="bg-light">
+        <div class="container">
+            <h2>Fast Workforce Deployment</h2>
+            <div class="approach-content">
+                <p>Our streamlined deployment process ensures rapid mobilization of qualified personnel to your project sites, minimizing downtime and maximizing productivity.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Client Value -->
+    <section class="bg-white">
+        <div class="container">
+            <h2>Our Advantage</h2>
+            <div class="why-grid">
+                <div class="why-item">
+                    <p>Regional hiring</p>
+                </div>
+                <div class="why-item">
+                    <p>Safety-first hiring</p>
+                </div>
+                <div class="why-item">
+                    <p>Project-based staffing</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Power Your Project Teams</h2>
+            <p>Build stronger infrastructure with the right workforce.</p>
+            <a href="#contact" class="cta-button">Connect With Us</a>
+        </div>
+    </section>
+    <!-- Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Load Header and Footer -->
+    <script>
+        // Load Header
+        fetch('header.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('header-placeholder').innerHTML = data;
+                
+                // Re-run header scripts
+                const headerScripts = document.getElementById('header-placeholder').querySelectorAll('script');
+                headerScripts.forEach(script => {
+                    const newScript = document.createElement('script');
+                    newScript.textContent = script.textContent;
+                    document.body.appendChild(newScript);
+                });
+            })
+            .catch(error => console.error('Error loading header:', error));
+
+        // Load Footer
+        fetch('footer.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('footer-placeholder').innerHTML = data;
+                
+                // Re-run footer scripts
+                const footerScripts = document.getElementById('footer-placeholder').querySelectorAll('script');
+                footerScripts.forEach(script => {
+                    const newScript = document.createElement('script');
+                    newScript.textContent = script.textContent;
+                    document.body.appendChild(newScript);
+                });
+            })
+            .catch(error => console.error('Error loading footer:', error));
+    </script>
+</body>
+</body>
+</html>

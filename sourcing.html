@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sourcing Modules - skylineindiams</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #002b5c 0%, #004080 100%);
+            color: white;
+            padding: 100px 20px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -8%;
+            width: 550px;
+            height: 550px;
+            background: radial-gradient(circle, rgba(255,107,53,0.12) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -35%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,107,53,0.09) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                transform: scale(1);
+                opacity: 0.4;
+            }
+            50% { 
+                transform: scale(1.2);
+                opacity: 0.7;
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 30px;
+            font-weight: 700;
+            animation: fadeIn 1s ease-out;
+            text-shadow: 3px 3px 8px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.25em;
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.9;
+            opacity: 0.95;
+            animation: fadeIn 1.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 20px;
+            position: relative;
+        }
+
+        .bg-white {
+            background: white;
+        }
+
+        .bg-light {
+            background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 50%, #f8f9fa 100%);
+        }
+
+        section h2 {
+            font-size: 2.8em;
+            margin-bottom: 35px;
+            color: #002b5c;
+            position: relative;
+            padding-bottom: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b35 0%, #ff8c5a 100%);
+            border-radius: 3px;
+            box-shadow: 0 2px 10px rgba(255,107,53,0.4);
+        }
+
+        section p {
+            font-size: 1.15em;
+            line-height: 1.9;
+            color: #555;
+        }
+
+        /* Module Cards */
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            margin-top: 50px;
+        }
+
+        .module-card {
+            background: white;
+            padding: 40px 35px;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            border-left: 6px solid #ff6b35;
+            position: relative;
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,107,53,0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .module-card:hover::before {
+            left: 100%;
+        }
+
+        .module-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 45px rgba(255,107,53,0.25);
+            border-left-color: #002b5c;
+        }
+
+        .module-card h3 {
+            color: #002b5c;
+            font-size: 1.6em;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .module-card p {
+            color: #555;
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        /* Channel List */
+        .channel-list {
+            display: grid;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .channel-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 3px solid #ff6b35;
+            transition: all 0.3s ease;
+        }
+
+        .channel-item::before {
+            content: '●';
+            color: #ff6b35;
+            font-size: 1.5em;
+            margin-right: 12px;
+            min-width: 20px;
+        }
+
+        .channel-item:hover {
+            background: #ff6b35;
+            color: white;
+            transform: translateX(8px);
+        }
+
+        .channel-item:hover::before {
+            color: white;
+        }
+
+        .channel-item span {
+            font-size: 1.05em;
+            font-weight: 500;
+        }
+
+        /* Feature Grid */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .feature-box {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            padding: 30px 25px;
+            border-radius: 12px;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.08);
+            border-top: 4px solid #ff6b35;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(255,107,53,0.25);
+            border-top-color: #002b5c;
+        }
+
+        .feature-box::before {
+            content: '✓';
+            display: block;
+            color: #ff6b35;
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-box:hover::before {
+            color: #002b5c;
+            transform: scale(1.2) rotate(360deg);
+        }
+
+        .feature-box h4 {
+            color: #002b5c;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .feature-box p {
+            color: #666;
+            font-size: 1.05em;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* Strategy Cards */
+        .strategy-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .strategy-card {
+            background: white;
+            padding: 35px 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.1);
+            border-left: 5px solid #ff6b35;
+            transition: all 0.4s ease;
+        }
+
+        .strategy-card:hover {
+            transform: translateX(12px);
+            box-shadow: 0 10px 35px rgba(255,107,53,0.25);
+            border-left-color: #002b5c;
+        }
+
+        .strategy-card::before {
+            content: '➤';
+            display: block;
+            color: #ff6b35;
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .strategy-card:hover::before {
+            color: #002b5c;
+            transform: translateX(10px);
+        }
+
+        .strategy-card h4 {
+            color: #002b5c;
+            font-size: 1.3em;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .strategy-card p {
+            color: #666;
+            font-size: 1.05em;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* Benefits List */
+        .benefits-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 35px;
+        }
+
+        .benefit-item {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            border-left: 4px solid #ff6b35;
+            transition: all 0.3s ease;
+        }
+
+        .benefit-item::before {
+            content: '★';
+            color: #ff6b35;
+            font-size: 2em;
+            margin-right: 15px;
+            min-width: 35px;
+            transition: all 0.3s ease;
+        }
+
+        .benefit-item:hover {
+            transform: translateX(10px);
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8c5a 100%);
+            color: white;
+            box-shadow: 0 8px 30px rgba(255,107,53,0.35);
+        }
+
+        .benefit-item:hover::before {
+            color: white;
+            transform: rotate(72deg) scale(1.2);
+        }
+
+        .benefit-item p {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #002b5c;
+            margin: 0;
+        }
+
+        .benefit-item:hover p {
+            color: white;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, #002b5c 0%, #004080 100%);
+            color: white;
+            text-align: center;
+            padding: 90px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(255,107,53,0.1) 2px, transparent 2px),
+                radial-gradient(circle at 80% 80%, rgba(255,107,53,0.1) 2px, transparent 2px);
+            background-size: 100px 100px, 120px 120px;
+            animation: float 30s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-50px, -50px); }
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta h2 {
+            font-size: 3em;
+            margin-bottom: 25px;
+            font-weight: 700;
+            color: white;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.3);
+        }
+
+        .cta h2::after {
+            display: none;
+        }
+
+        .cta p {
+            font-size: 1.4em;
+            margin-bottom: 40px;
+            color: white;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8c5a 100%);
+            color: white;
+            padding: 20px 55px;
+            font-size: 1.25em;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(255,107,53,0.4);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 3px solid white;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: white;
+            transition: width 0.6s ease, height 0.6s ease;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+        }
+
+        .cta-button:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .cta-button span {
+            position: relative;
+            z-index: 1;
+            transition: color 0.3s ease 0.2s;
+        }
+
+        .cta-button:hover span {
+            color: #002b5c;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 45px rgba(255,107,53,0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.4em;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+
+            section h2 {
+                font-size: 2.2em;
+            }
+
+            .module-grid,
+            .feature-grid,
+            .strategy-cards,
+            .benefits-list {
+                grid-template-columns: 1fr;
+            }
+
+            .cta h2 {
+                font-size: 2.3em;
+            }
+
+            .cta-button {
+                padding: 18px 45px;
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Placeholder -->
+    <div id="header-placeholder"></div>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Sourcing Modules</h1>
+            <p>Advanced talent acquisition strategies powered by multi-channel sourcing and intelligent screening.</p>
+        </div>
+    </section>
+
+    <!-- Multi-Channel Sourcing -->
+    <section class="bg-light">
+        <div class="container">
+            <h2>Wide Talent Search</h2>
+            <div class="module-card">
+                <p>We use job portals, referrals, databases, social platforms, and direct outreach.</p>
+                <div class="channel-list">
+                    <div class="channel-item">
+                        <span>Job Portals & Aggregators</span>
+                    </div>
+                    <div class="channel-item">
+                        <span>Employee Referrals</span>
+                    </div>
+                    <div class="channel-item">
+                        <span>Internal Databases</span>
+                    </div>
+                    <div class="channel-item">
+                        <span>Social Media Platforms</span>
+                    </div>
+                    <div class="channel-item">
+                        <span>Direct Headhunting</span>
+                    </div>
+                    <div class="channel-item">
+                        <span>Campus Connections</span>
+                    </div>
+                    <div class="channel-item">
+                        <span>Industry Networks</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Database Strategy -->
+    <section class="bg-white">
+        <div class="container">
+            <h2>Candidate Pool Building</h2>
+            <div class="feature-grid">
+                <div class="feature-box">
+                    <h4>Database Management</h4>
+                    <p>Organized candidate repositories by skill and location</p>
+                </div>
+                <div class="feature-box">
+                    <h4>Profile Enrichment</h4>
+                    <p>Continuous updating of candidate information</p>
+                </div>
+                <div class="feature-box">
+                    <h4>Skill Categorization</h4>
+                    <p>Tagged profiles for quick role matching</p>
+                </div>
+                <div class="feature-box">
+                    <h4>Availability Tracking</h4>
+                    <p>Real-time status of candidate readiness</p>
+                </div>
+                <div class="feature-box">
+                    <h4>Relationship Management</h4>
+                    <p>Ongoing engagement with talent network</p>
+                </div>
+                <div class="feature-box">
+                    <h4>Data Security</h4>
+                    <p>Protected candidate information systems</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Market Intelligence -->
+    <section class="bg-light">
+        <div class="container">
+            <h2>Industry Research</h2>
+            <div class="strategy-cards">
+                <div class="strategy-card">
+                    <h4>Market Trends Analysis</h4>
+                    <p>Monitoring hiring patterns and salary benchmarks</p>
+                </div>
+                <div class="strategy-card">
+                    <h4>Competitor Insights</h4>
+                    <p>Understanding industry talent movements</p>
+                </div>
+                <div class="strategy-card">
+                    <h4>Skill Demand Mapping</h4>
+                    <p>Identifying emerging role requirements</p>
+                </div>
+                <div class="strategy-card">
+                    <h4>Location Analytics</h4>
+                    <p>Regional talent availability assessment</p>
+                </div>
+                <div class="strategy-card">
+                    <h4>Industry Networking</h4>
+                    <p>Building connections across sectors</p>
+                </div>
+                <div class="strategy-card">
+                    <h4>Talent Forecasting</h4>
+                    <p>Predicting future hiring needs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filtering System -->
+    <section class="bg-white">
+        <div class="container">
+            <h2>Smart Screening</h2>
+            <div class="feature-grid">
+                <div class="feature-box">
+                    <h4>Automated Filters</h4>
+                    <p>Quick elimination of unqualified profiles</p>
+                </div>
+                <div class="feature-box">
+                    <h4>Skill Matching</h4>
+                    <p>Alignment with job requirements</p>
+                </div>
+                <div class="feature-box">
+                    <h4>Experience Verification</h4>
+                    <p>Background and credential checks</p>
+                </div>
+                <div class="feature-box">
+                    <h4>Assessment Tools</h4>
+                    <p>Technical and behavioral evaluations</p>
+                </div>
+                <div class="feature-box">
+                    <h4>Quality Scoring</h4>
+                    <p>Ranking candidates by suitability</p>
+                </div>
+                <div class="feature-box">
+                    <h4>Cultural Fit Analysis</h4>
+                    <p>Alignment with company values</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pipeline Management -->
+    <section class="bg-light">
+        <div class="container">
+            <h2>Ready Workforce</h2>
+            <div class="module-card">
+                <p>Maintain a continuous flow of pre-screened, qualified candidates ready for immediate deployment.</p>
+                <div class="benefits-list">
+                    <div class="benefit-item">
+                        <p>Active candidate pipeline</p>
+                    </div>
+                    <div class="benefit-item">
+                        <p>Pre-qualified profiles</p>
+                    </div>
+                    <div class="benefit-item">
+                        <p>Quick turnaround time</p>
+                    </div>
+                    <div class="benefit-item">
+                        <p>Reduced time-to-hire</p>
+                    </div>
+                    <div class="benefit-item">
+                        <p>Bulk hiring readiness</p>
+                    </div>
+                    <div class="benefit-item">
+                        <p>Continuous engagement</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container cta-content">
+            <h2>Find Better Talent Faster</h2>
+            <p>Leverage our advanced sourcing modules to build winning teams efficiently.</p>
+            <a href="#contact" class="cta-button"><span>Get Started</span></a>
+        </div>
+    </section>
+    <!-- Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Load Header and Footer -->
+    <script>
+        // Load Header
+        fetch('header.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('header-placeholder').innerHTML = data;
+                
+                // Re-run header scripts
+                const headerScripts = document.getElementById('header-placeholder').querySelectorAll('script');
+                headerScripts.forEach(script => {
+                    const newScript = document.createElement('script');
+                    newScript.textContent = script.textContent;
+                    document.body.appendChild(newScript);
+                });
+            })
+            .catch(error => console.error('Error loading header:', error));
+
+        // Load Footer
+        fetch('footer.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('footer-placeholder').innerHTML = data;
+                
+                // Re-run footer scripts
+                const footerScripts = document.getElementById('footer-placeholder').querySelectorAll('script');
+                footerScripts.forEach(script => {
+                    const newScript = document.createElement('script');
+                    newScript.textContent = script.textContent;
+                    document.body.appendChild(newScript);
+                });
+            })
+            .catch(error => console.error('Error loading footer:', error));
+    </script>
+</body>
+</html>
